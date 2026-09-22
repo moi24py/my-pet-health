@@ -1,0 +1,117 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date">
+        <span class="bi bi-exclamation-diamond me-1"></span> Date year must be after 2017
+          <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateBtn"></button>
+        </div>
+      <h1>New supplement or medication</h1>
+      <div class="col">
+        <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+          <a href="/meds" role="button">Back to Meds <span class="bi bi-arrow-return-left ms-2"></span></a>
+          <hr class="dropdown-divider">
+          <a href="/" role="button">Home Page</a>
+          <hr class="dropdown-divider">
+        </div>
+      </div>
+          <div class="col-md-6">
+        <form action="/meds" method="POST" class="row g-4 form_bgcolor">
+          <div class="col-md-6">
+            <label for="med_type" class="form-label">Choose:</label>
+            <select class="form-select needs-validation" aria-label="Type of medication" name="med[med_type]" required>
+            <option selected disabled value>Supplement or Medication?</option>
+            <option></option>
+            <option value="supplement">Supplement</option>
+            <option value="medication">Medication</option>
+          </select>
+        </div>
+              <div class="col-md-6">
+                <label for="med_name" class="form-label">Name</label>
+                <input type="text" class="form-control needs-validation" name="med[name]" id="med_name" placeholder="Name of the med/suppl" minlength="2" maxlengh="30" required>
+              </div>
+              <div class="col-md-6">
+                <label for="company" class="form-label">Company</label>
+                <input type="text" class="form-control needs-validation" name="med[company]" id="company" placeholder="Who makes this med?" minlength="2" maxlengh="30" required>
+              </div>
+              <div class="col-md-6">
+              <label for="bought_date" class="form-label">Bought on</label>
+              <input class="form-control needs-validation" type="date" name="med[bought_date]" placeholder="When did you buy it?" id="bought_date" min="2018-01-01" required>
+              </div>
+              <div class="col-md-6">
+                <label for="name" class="form-label">Prescribed for</label>
+          <select class="form-select form-select-md needs-validation" aria-label=".form-select-sm example" name="med[pet_name]" id="name"required>
+            <option selected disabled value>Choose a pet</option>
+            <option></option>
+            <% for (let pet of pets) { %>
+            <option value="<%= pet.name %>"><%= pet.name %></option>
+            <% } %>
+          </select>
+                </div>
+                <% if (vets.length > 0) { %>
+                <div class="col-md-6">
+                  <label for="vet" class="form-label">Prescribed by</label>
+                  <select class="form-select form-select-md" aria-label=".form-select-sm example" name="med[vet_name]" id="vet">
+                    <option selected disabled value>Choose a Vet Clinic</option>
+                    <option></option>
+                    <% for (let vet of vets) { %>
+                      <% if (vet.primary == 'on') { %>
+                        <option selected value="<%= vet.name %>"><%= vet.name %> - {primary}</option>
+                      <% } else { %>
+                      <option value="<%= vet.name %>"><%= vet.name %></option>
+                      <% } %>
+                    <% } %>
+                  </select>
+                </div>
+                <% } %>
+                <div class="row mt-4 px-auto">
+                <div class="col-md-4">
+                  <label for="daily_dosage" class="form-label">Daily dosage</label>
+                  <input type="number" class="form-control" name="med[daily_dosage]" id="daily_dosage" placeholder="Number" step="0.01" min="0" max="99999">
+                </div>
+                <div class="col-md-4">
+                  <label for="unit" class="form-label">Unit</label>
+                  <select class="form-select form-select-md" aria-label=".form-select-sm example" name="med[daily_dosage_unit]" id="unit">
+                  <option selected disabled value>Choose a unit</option>
+                  <option disabled value>---EU---</option>
+                  <% for (let unit of units[0]) { %>
+                      <option value="<%=unit%>"><%=unit%></option>
+                  <% } %>
+                  <option></option>
+                  <option disabled value>---US---</option>
+                  <% for (let unit of units[1]) { %>
+                    <option value="<%=unit%>"><%=unit%></option>
+                <% } %>
+                <option></option>
+                <option disabled value>---OTHER---</option>
+                <% for (let unit of units[2]) { %>
+                  <option value="<%=unit%>"><%=unit%></option>
+              <% } %>
+                </select>
+              </div>
+               </div>
+                <div class="row mt-4 px-auto">
+                  <div class="col-md-4">
+                    <label for="box_qty" class="form-label">Package quantity</label>
+                    <input type="number" class="form-control" name="med[box_qty]" id="box_qty" placeholder="Number" step="0.01" min="0" max="99999">
+                  </div>
+                  <div class="col-md-4">
+                    <label for="box_qty_unit" class="form-label">Package unit</label> <a tabindex="0" class="bi bi-info-circle ms-2" role="icon" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="It will autocomplete with the same unit as the daily dosage" id="package-unit"></a>
+                    <input type="text" class="form-control" name="med[box_qty_unit]" id="box_qty_unit" placeholder="..." readonly>
+                  </div>
+                </div>
+              <div class="col-md-12 mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control needs-validation" name="med[description]" id="description" rows="3" placeholder="What is this medication for?" minlength="2" maxlengh="1000" required></textarea>
+              </div>
+              <div class="d-grid gap-2 col-md-4 mx-auto">
+                <button class="btn btn-light add" type="submit">Add med <span class="bi bi-check2 ms-2"></span></button>
+              </div>
+            </form>
+            </div>
+            <div class="col">
+          
+            </div>
+            </div>
+            </div>
+
+<script src="/js/med.js"></script>

@@ -1,0 +1,185 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+	<div class="row">
+		<h1><%=pet.name%>'s page</h1>
+			<div class="col">
+				<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+					<a href="/pets/<%=pet.id%>/edit" role="button">Edit Pet <span class="bi bi-pencil ms-2"></span></a>
+					<hr class="dropdown-divider">
+						<!-- Button trigger modal -->
+					<a role="button" data-bs-toggle="modal" data-bs-target="#exampleModal">
+						Delete Pet Profile <span class="bi bi-trash ms-2"></span>
+					</a>
+  
+  					<!-- Modal -->
+					<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+						<div class="modal-dialog">
+						<div class="modal-content">
+							<div class="modal-header">
+							<h5 class="modal-title" id="exampleModalLabel">WARNING</h5>
+							<form class="d-block text-center" action="/pets/<%=pet._id%>?_method=DELETE" method="POST">
+							<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+							</div>
+							<div class="modal-body">
+							Deleting a Pet profile causes the deletion of associated notes, visits, therapies and medications.<br>
+							Would you like to proceed anyway?
+							</div>
+							<div class="modal-footer">
+							<button type="button" class="btn dont-delete" data-bs-dismiss="modal">No, keep this pet profile</button>
+							<button type="submit" class="btn btn-secondary">Yes, delete it</button>
+							</div>
+						</div>
+						</div>
+					</div>
+					</form>
+					<hr class="dropdown-divider">
+					<a href="/pets" role="button">Back to Pets</a>
+					<hr class="dropdown-divider">
+					<a href="/" role="button">Home Page</a>
+					<hr class="dropdown-divider">
+				</div>
+			</div>
+			<div class="col-md-7">
+		<div class="card rounded pic-card-pet">
+			<% if (pet.img) { %>
+			<img src="<%= pet.img.path%>" class="card-img-top mx-auto text-center pet-picture" alt="pet-picture">
+			<% } %>
+			<div class="card-body">
+			  <h5 class="card-title pet-card-title" ><%= pet.name %></h5>
+			  <% if (pet.age) { %>
+			  <p class="card-text pet-card-text">Age: <%= age %></p>
+			  <% } %>
+			  <p class="card-text pet-card-text"><span class="fas fa-birthday-cake me-1 birthday-cake"></span>Birthdate: <%= birthdate.getDate() %> <%= month %> <%= birthdate.getFullYear()%></p>
+			  <p class="card-text pet-card-text text-capitalize">Species: <%= pet.species %></p>
+			</div>
+		  </div>
+
+	<div class="accordion accordion-flush" id="accordionFlushExample">
+		<% if (petNote != 0) { %>
+			<div class="accordion-item">
+			  <h2 class="accordion-header" id="flush-headingOne">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+					<span class="bi bi-pencil-square me-2"></span> Notes
+				</button>
+			  </h2>
+			  <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+				<% for (let note of petNote) { %>
+				<div class="accordion-body">
+					<h6><%= note.title %></h6>
+					<p><%= note.date %> </p>
+					<p><%= note.description %></p>
+				</div>
+				<% } %>
+			  </div>
+			</div>
+			<% } %>
+		<% if (petTherapy !=0) { %>
+		<div class="accordion-item">
+		  <h2 class="accordion-header" id="flush-headingTwo">
+			<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+				<span class="bi bi-file-earmark-medical me-2"></span>Therapies
+			</button>
+		  </h2>
+		  <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+			<% for (let therapy of petTherapy) { %>
+			<div class="accordion-body">
+				<h6><%= therapy.title %></h6>
+				<p><%= therapy.date_from %> <% if (therapy.date_to) { %> - <%= therapy.date_to %> <% } %> </p>
+				<p><%= therapy.description %></p>
+			</div>
+			<% } %>
+		  </div>
+		</div>
+		<% } %>
+		<% if (petVisit !=0) { %>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="flush-headingThree">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+					<span class="far fa-hospital me-2"></span>Visits
+				</button>
+				</h2>
+				<div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+					<% for (let visit of petVisit) { %>
+					<div class="accordion-body">
+						<h6><%= visit.title %></h6>
+						<p><%= visit.date %> </p>
+						<p><%= visit.description %></p>
+					</div>
+					<% } %>
+				</div>
+			</div>
+		<% } %>
+		<% if (petMed !=0) { %>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="flush-headingFour">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+					<span class="fas fa-pills me-2"></span>Supplements & Medications
+				</button>
+				</h2>
+				<div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour" data-bs-parent="#accordionFlushExample">
+					<% for (let med of petMed) { %>
+					<div class="accordion-body">
+						<h6><%= med.name %> { <%= med.med_type %> }</h6>
+						<p><%= med.pet_name %> </p>
+						<p><%= med.description %> </p>
+						<p><%= med.daily_dosage %> <%=med.daily_dosage_unit%></p>
+					</div>
+					<% } %>
+				</div>
+			</div>
+		<% } %>
+		<% if (pet.allergy) { %>
+			<div class="accordion-item">
+			  <h2 class="accordion-header" id="flush-headingFive">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+					<span class="bi bi-exclamation-triangle me-2"></span> Known allergy
+				</button>
+			  </h2>
+			  <div id="flush-collapseFive" class="accordion-collapse collapse" aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body"> <%= pet.allergy %> </div>
+			  </div>
+			</div>
+			<% } %>
+			<% if (pet.intollerance) { %>
+			<div class="accordion-item">
+			  <h2 class="accordion-header" id="flush-headingSix">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+					<span class="bi bi-exclamation-lg me-2"></span>Known intollerance
+				</button>
+			  </h2>
+			  <div id="flush-collapseSix" class="accordion-collapse collapse" aria-labelledby="flush-headingSix" data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body"> <%= pet.intollerance %> </div>
+			  </div>
+			</div>
+			<% } %>
+		<% if (pet.vax) { %>
+			<div class="accordion-item">
+			  <h2 class="accordion-header" id="flush-headingSeven">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+					<span class="fas fa-syringe me-2"></span>Last vaccination
+				</button>
+			  </h2>
+			  <div id="flush-collapseSeven" class="accordion-collapse collapse" aria-labelledby="flush-headingSeven" data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body"> <%= isoDateVax %> </div>
+			  </div>
+			</div>
+			<% } %>
+		<% if (pet.microchip) { %>
+			<div class="accordion-item">
+			  <h2 class="accordion-header" id="flush-headingEight">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
+					<span class="bi bi-hash me-2"></span>Microchip
+				</button>
+			  </h2>
+			  <div id="flush-collapseEight" class="accordion-collapse collapse" aria-labelledby="flush-headingEight" data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body"><%= pet.microchip %> </div>
+			  </div>
+			</div>
+		<% } %>
+	  </div>
+		</div>
+		<div class="col">
+		</div>
+	</div>
+</div>
+  

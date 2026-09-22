@@ -1,0 +1,71 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+  <div class="row">
+    <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date">
+        <span class="bi bi-exclamation-diamond me-1"></span> Birthdate year must be after 1970
+          <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateBtn"></button>
+    </div>
+    <h1>New Pet</h1>
+    <div class="col me-2">
+      <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+          <a href="/pets" role="button">Back to Pets <span class="bi bi-arrow-return-left ms-2"></span></a>
+          <hr class="dropdown-divider">
+          <a href="/" role="button">Home Page</a>
+          <hr class="dropdown-divider">
+      </div>
+    </div>
+    <div class="col-md-8">
+        <form action="/pets" method="POST" class="row g-5 form_bgcolor" enctype="multipart/form-data">
+            <div class="col-md-6">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control needs-validation" name="pet[name]" id="name" rows="1" placeholder="What's your pet's name?" minlength="2" maxlength="30" required></input>
+            </div>
+            <div class="col-md-6">
+              <label for="species" class="form-label">Species</label>
+              <input type="text" class="form-control needs-validation" name="pet[species]" id="species" rows="1" placeholder="What's your pet's species?" minlength="2" maxlength="30" required></input>
+            </div>
+            <div class="col-md-6">
+              <span class="fas fa-birthday-cake me-1 birthday-cake"></span> <label for="birthdate" class="form-label">Birthdate</label>
+              <input class="form-control needs-validation" type="date" name="pet[birthdate]" placeholder="Select date" id="birthdate" min="1971-01-01" required>
+            </div>
+    
+            <div class="col-md-6">
+              <label for="age" class="form-label">Age</label><a tabindex="0" class="bi bi-info-circle ms-2" role="icon" data-bs-toggle="popover" data-bs-trigger="hover" data-bs-content="It will autocomplete when the birthdate is entered" id="age-info"></a>
+              <div class="input-group">
+              <input class="form-control age-text ps-1 pe-3" type="number" name="pet[age]" placeholder="years" id="age" min="0" max="50" readonly><span class="input-group-text year">years</span>
+              <input class="form-control age-text ps-1 pe-3" type="number" placeholder="months" id="months" min="0" max="12" readonly><span class="input-group-text month">months</span>
+            </div>
+            </div>
+            <div class="col-md-6">
+              <span class="bi bi-exclamation-triangle me-2"></span><label for="allergy" class="form-label">Known allergy</label>
+              <input type="text" class="form-control" name="pet[allergy]" id="allergy" rows="1" placeholder="Does your pet have any allergies?" maxlength="1000"></input>
+            </div>
+            <div class="col-md-6">
+              <span class="bi bi-exclamation-lg me-2"></span><label for="intollerance" class="form-label">Known intollerance</label>
+              <input type="text" class="form-control" name="pet[intollerance]" id="intollerance" rows="1" placeholder="Does your pet have any intollerances?" maxlength="1000"></input>
+            </div>
+            <div class="col-md-6">
+              <span class="bi bi-hash me-2"></span><label for="microchip" class="form-label">Microchip</label>
+              <input type="text" class="form-control" name="pet[microchip]" id="microchip" rows="1" placeholder="Microchip number" maxlength="50"></input>
+            </div>
+            <div class="col-md-6">
+              <span class="fas fa-syringe me-2 syringe"></span><label for="vax" class="form-label">Last vaccines</label>
+              <input class="form-control" type="date" name="pet[vax]" placeholder="Select date" min="1971-01-01" id="vax">
+            </div>
+            <div class="col-md-6">
+              <span class="bi bi-image me-2"></span><label for="formFile" class="form-label">Choose your pet picture</label>
+              <input class="form-control needs-validation" type="file" name="pet[img]" id="formFile" required>
+            </div>
+            <div>
+            <div class="col-md-4 mx-auto">
+              <button class="btn btn-light add" type="submit">Add pet <span class="bi bi-check2 ms-2"></span></button>
+            </div>
+          </div>
+          </form>
+        </div>
+    <div class="col">
+    </div>
+  </div>
+</div>
+
+<script src="/js/pet.js"></script>

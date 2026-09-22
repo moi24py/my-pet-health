@@ -1,0 +1,42 @@
+<%- layout('../views/partials/layouts/boiler')%>
+
+<div class="container new_form">
+    <div class="row">
+		<h1>Visit details</h1>
+		<div class="col">
+			<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+				<a href="/visits/<%=visit.id%>/edit" role="button">Edit visit <span class="bi bi-pencil ms-2"></span></a>
+				<hr class="dropdown-divider">
+				<form class="d-block text-center" action="/visits/<%=visit._id%>?_method=DELETE" method="POST">
+					<button class="btn deletebtn" role="submit">Delete visit<span class="bi bi-trash ms-2"></span></button>
+				  </form>
+				<hr class="dropdown-divider">
+				<a href="/visits" role="button">Back to Visits</a>
+				<hr class="dropdown-divider">
+				<a href="/" role="button">Home Page</a>
+				<hr class="dropdown-divider">
+			</div>
+		</div>
+      <div class="col-6">
+		<div class="card mb-3" style="max-width: 800px;">
+	<div class="row g-0">
+	  <div class="col-md-4">
+		<img src="<%= petImg.path %>" class="img-fluid rounded-start" alt="pet-picture">
+	  </div>
+	  <div class="col-md-8">
+		<div class="card-body">
+		  <h5 class="card-title text-center text-capitalize"><%= visit.title%></h5>
+		  <p class="card-text text-capitalize text-center"><%= visit.pet_name %></p>
+		  <hr class="card-hr">
+		  <p class="card-text"><span class="card-label">when</span><%= date.getDate() %> <%= month %> <%= date.getFullYear() %> - <%= hour %> : <%= minute %></p>
+		  <p class="card-text"><span class="card-label">vet clinic</span><%= visit.vet_name%></p>
+		  <p class="card-text"><span class="card-label">reason</span><p class="description"><%= visit.description%></p></p>
+		</div>
+	  </div>
+	</div>
+  </div>
+  </div>
+  <div class="col">
+	</div>
+</div>
+</div>

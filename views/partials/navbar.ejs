@@ -1,0 +1,81 @@
+  <nav class="navbar navbar-expand-lg navbar-light bg-light p-0 m-0" id="navbar">
+      <div class="container-fluid py-3 y-3 px-4">
+
+       <a class="navbar-brand ps-3" id="logo-nav" href="/"><img src="https://res.cloudinary.com/provacloud/image/upload/v1639733711/MPH/public/icon_navbar_xj2slv.png" alt="icon-navbar" width="15" height="15" class="d-inline-block align-text-center me-2 mb-1"><span id="logo-my">My</span><span id="logo-pet">Pet</span><span id="logo-health">Health</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+       
+        <div class="collapse navbar-collapse pe-3" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-4 me-auto pt-1 rounded">
+            <li class="nav-item ms-3 me-3">
+              <a class="nav-link" aria-current="page" href="/">Home</a>
+            </li>
+            <% if(!currentUser) {%>
+            <li class="nav-item ms-3 me-3">
+              <a class="nav-link" aria-current="page" href="/users/register">Register</a>
+            </li>
+            <li class="nav-item ms-3 me-3">
+              <a class="nav-link" aria-current="page" href="/users/login">Login</a>
+            </li>
+            <% } else {%>
+            <li class="nav-item ms-3 me-3">
+              <a class="nav-link" aria-current="page" href="/users/logout">Logout</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle dtn ms-3 me-3" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                New
+              </a>
+              <ul class="dropdown-menu shadow-sm rounded" aria-labelledby="navbarDropdown" id="drop-new">
+                <li><a class="dropdown-item" href="/pets/new">New Pet</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/notes/new">New Note</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/visits/new">New Visit</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/therapy/new">New Therapy</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/vets/new">New Vet</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/meds/new">New Med</a></li>
+                <li><hr class="dropdown-divider last-divider"></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle dtm ms-3 me-3 rounded" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Menu
+              </a>
+              <ul class="dropdown-menu shadow-sm rounded" aria-labelledby="navbarDropdown" id="drop-menu">
+                <li><a class="dropdown-item link-menu" href="/notes">Notes</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/visits">Visits</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/therapy">Therapies</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/pets">Pets</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/vets">Vets</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="/meds">Meds</a></li>
+                <li><hr class="dropdown-divider last-divider"></li>
+                <li><a class="dropdown-item mt-2" href="/users/edit">Edit account</a></li>
+                <li><hr class="dropdown-divider last-divider"></li>
+              </ul>
+            </li>
+          </ul>
+          <div class="col-md-3 ms-4">
+          <form class="d-flex shadow-sm rounded" action="/search">
+            <input class="form-control" type="search" placeholder="Search" aria-label="Search" name="q" id="search-input">
+            <button type="submit" class="btn" id="searchbtn"><i class="bi bi-search" style="font-size: 0.9rem; color: black;"></i>
+            </button>
+          </form>
+          </div>
+          <% } %>
+        </div>
+      </div>
+    </nav>
+<div class="row m-0 w-100 shadow-sm lines">
+  <hr id="line1">
+  <hr id="line3">
+  <hr id="line2">
+</div>

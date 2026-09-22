@@ -1,0 +1,79 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date">
+        <span class="bi bi-exclamation-diamond me-1"></span> Date year must be after 2017
+          <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateBtn"></button>
+        </div>
+        <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date-to">
+          <span class="bi bi-exclamation-diamond me-1"></span> 'To' must be a date after 'From'
+            <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateToBtn"></button>
+          </div>
+      <h1>Edit therapy</h1>
+        <div class="col">
+          <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+            <a href="/therapy" role="button">Back to Therapies<span class="bi bi-arrow-return-left ms-2"></span></a>
+            <hr class="dropdown-divider">
+            <a href="/" role="button">Home Page</a>
+          </div>
+        </div>
+        <div class="col-md-7">
+          <form action="/therapy/<%=therapy.id%>?_method=PUT"" method="POST" class="row g-3 form_bgcolor">
+            <div class="col-md-6">
+          <label for="name" class="form-label">Pet's name</label>
+          <select class="form-select form-select-md needs-validation" aria-label="select-pet-name" name="therapy[pet_name]" id="name" minlength="2" maxlength="30" required>
+            <option>Choose a pet</option>
+            <option value=""></option>
+            <% for (let pet of pets) { %>
+              <% if (pet.name === petName) { %>
+                <option selected value="<%= pet.name %>"><%= pet.name %></option>
+              <% } else { %>
+              <option value="<%= pet.name %>"><%= pet.name %></option>
+              <% } %>
+            <% } %>
+          </select>
+        </div>
+          <div class="col-md-6">
+            <label for="vet" class="form-label">Prescribed by</label>
+            <select class="form-select form-select-md" aria-label=".form-select-sm example" name="therapy[vet_name]" maxlength="40" id="vet">
+              <option selected>Choose a Vet Clinic</option>
+              <option value=""></option>
+              <% for (let vet of vets) { %>
+                <% if (vet.name === vetName && vet.primary == 'on') { %>
+                  <option selected value="<%= vet.name %>"><%= vet.name %> - { primary }</option>
+                  <% } else if (vet.name === vetName) { %>
+                    <option selected value="<%= vet.name %>"><%= vet.name %></option>
+                    <% } else if (vet.primary == 'on') { %>
+                      <option value="<%= vet.name %>"><%= vet.name %> - { primary }</option>
+                <% } else { %>
+                <option value="<%= vet.name %>"><%= vet.name %></option>
+                <% } %>
+              <% } %>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control needs-validation" name="therapy[title]" id="title" value="<%=therapy.title%>" minlength="2" maxlength="40" required>
+          </div>
+          <div class="col-md-6"> 
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control needs-validation" name="therapy[description]" id="description" rows="3" minlength="2" maxlength="2000" required><%=therapy.description%></textarea>
+          </div>
+          <div class="col-md-6">
+            <label for="date_from" class="form-label">From</label>
+            <input class="form-control needs-validation" type="datetime-local" name="therapy[date_from]" id="date_from" min="2018-01-01" required value="<%= date_from.getFullYear()%>-<%= monthFrom %>-<%= dayFrom %>T<%= hoursFrom %>:<%= minutesFrom%>">
+          </div>
+          <div class="col-md-6">
+            <label for="date_to" class="form-label">To</label>
+            <input class="form-control needs-validation" type="datetime-local" name="therapy[date_to]" id="date_to" min="2018-01-01" required value="<%= date_to.getFullYear()%>-<%= monthTo %>-<%= dayTo %>T<%= hoursTo %>:<%= minutesTo %>">
+          </div>
+          <div class="d-grid gap-2 col-lg-4 mx-auto">
+            <button class="btn btn-light add" type="submit">Edit therapy<span class="bi bi-check2 ms-2"></span></button>
+          </div>
+        </form>
+      </div>
+      <div class="col">
+      </div>
+      </div>
+    </div>
+  <script src="/js/therapy.js"></script>

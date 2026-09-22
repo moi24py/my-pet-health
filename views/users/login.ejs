@@ -1,0 +1,40 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <h1> Login </h1>
+      <div class="col">
+          </div>
+          <div class="col-md-9">
+        <form action="/users/login" method="POST" class="row g-3 form_bgcolor was-validated" novalidate>
+
+              <div class="col-md-8 mt-5 mx-auto">
+                <div class="input-group">
+                <span class="bi bi-person-circle input-group-text"></span>
+                <input type="text" class="form-control" name="username" placeholder="username" required>
+                <div class="invalid-feedback">
+                    Please enter your username
+                  </div>
+              </div>
+              </div>
+
+              <div class="col-md-8 mt-3 mx-auto">
+                <div class="input-group">
+                <span class="bi bi-key input-group-text"></span>
+                <input type="password" class="form-control" name="password" placeholder="password" autocomplete="off" required>
+                <div class="invalid-feedback">
+                    Please enter your password
+                  </div>
+              </div>
+              </div>
+
+          <div class="d-grid gap-2 col-md-6 mx-auto">
+            <button class="btn btn-light add" type="submit">Login <span class="bi bi-check2 ms-2"></span></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col">
+    
+      </div>
+  </div>
+  </div>

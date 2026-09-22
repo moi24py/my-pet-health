@@ -1,0 +1,25 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+	<div class="row">
+		<h1 class="h1-menu">Supplements & Medications</h1>
+		  <div class="col">
+			<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+				<a href="/meds/new" role="button">Add a new med <span class="bi bi-stars ms-2 stars"></span></a>
+				<hr class="dropdown-divider">
+				<a href="/" role="button">Home Page</a>
+				<hr class="dropdown-divider">
+			</div>
+		</div>
+      	<div class="col-md-6">
+			<ul class="list-group list-group-flush el-list">
+				<% for (let med of meds) { %>
+					<a href="/meds/<%=med.id%>" class="list-group-item list-group-item-action"><%= med.name %></a>
+				<% } %>
+			</ul>
+		</div>
+		<div class="col">
+			
+		</div>
+	</div>
+</div>
+

@@ -1,0 +1,31 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+	<div class="row">
+		<h1 class="h1-menu">Your pets</h1>
+		<div class="col">
+			<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+				<a href="/pets/new" role="button">Add a new pet <span class="bi bi-stars ms-2 stars"></span></a>
+				<hr class="dropdown-divider">
+				<a href="/" role="button">Home Page</a>
+				<hr class="dropdown-divider">
+			</div>
+		</div>
+		<div class="container w-75" id="div-pet-cards">
+			<div class="row row-cols-1 row-cols-md-4 g-2 mr-3">
+				<% for (let pet of pets) { %>
+					<div class="col">
+		  				<div class="card shadow-sm pet-index me-2">
+							<a href="/pets/<%= pet.id %>"><img src="<%= pet.img.path %>" alt="" class="card-img-top pet-index-img" alt="pet-profile-picture"></a>
+							<div class="card-body">
+								<p class="card-text"><a class="pet-name" href="/pets/<%= pet.id %>"><%= pet.name %></a></p>
+							</div>
+		  				</div>
+					</div>
+				<% } %>
+			</div>
+			<div class="col">
+				
+			</div>
+		</div>
+	</div>
+</div>

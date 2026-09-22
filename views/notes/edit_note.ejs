@@ -1,0 +1,74 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date">
+        <span class="bi bi-exclamation-diamond me-1"></span> Date year must be after 2017
+          <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateBtn"></button>
+        </div>
+      <h1>Edit note</h1>
+      <div class="col">
+        <div class="col">
+          <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+            <a href="/notes" role="button">Back to Notes</a>
+            <hr class="dropdown-divider">
+            <a href="/" role="button">Home Page</a>
+            <hr class="dropdown-divider">
+          </div>
+        </div>
+        </div>
+      <div class="col-7">
+        <form action="/notes/<%=foundNote.id%>?_method=PUT" method="POST" class="row g-4 form_bgcolor" enctype="multipart/form-data">
+              <div class="col-md-6">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" class="form-control needs-validation" name="note[title]" value="<%=foundNote.title%>" id="title" minlength="3" maxlength="40" required>
+              </div>
+              <div class="col-md-6">
+              <label for="date" class="form-label">Date and time</label>
+              <input class="form-control needs-validation" type="datetime-local" name="note[date]" id="date" min="2018-01-01" value="<%= date.getFullYear()%>-<%= month %>-<%= day %>T<%= hour %>:<%= minute%>"required>
+              </div>
+              <div class="col-md-6">
+                <label for="name" class="form-label">Pet's name</label>
+          <select class="form-select form-select-md needs-validation" aria-label=".form-select-sm example" name="note[pet_name]" id="name" minlegnth="2" maxlength="30" required>
+            <option selected disabled value="">Choose a pet</option>
+            <option></option>
+            <% for (let pet of pets) { %>
+              <% if (pet.name === petName) { %>
+                <option selected value="<%= pet.name %>"><%= pet.name %></option>
+              <% } else { %>
+              <option value="<%= pet.name %>"><%= pet.name %></option>
+              <% } %>
+            <% } %>
+          </select>
+                </div>
+              <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control needs-validation" name="note[description]" id="description" rows="3" minlength="3" maxlength="2000" required ><%=foundNote.description%></textarea>
+              </div>
+              <% const picNumAvailable = 3 - picTot %>
+              <% if (picNumAvailable > 0) { %>
+              <div class="mb-3">
+                <label for="formFileMultiple" class="form-label">Add photos (max <%=picNumAvailable%>)</label>
+                <input class="form-control" type="file" name="note[img]" id="formFileMultiple" multiple>
+              </div>
+                <% } else { %>
+                  <div class="p"> You have reached the maximum number of pictures. To add or change a picture, please delete one first.</div>
+                  <% } %>
+              <div class="mb-3">
+                <% foundNote.img.forEach(function(img, i) {  %>
+                <img src="<%= img.url %>" class="img-thumbnail" alt="note-picture">
+                <div class="form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="image-<%=i%>" name="deleteImages[]" value="<%=img.filename%>">
+                </div>
+                <label for="image-<%=i%>">Delete ?</label>
+                <% })%>
+            </div>
+              <div class="d-grid gap-2 col-md-4 mx-auto">
+                <button class="btn btn-light add" type="submit">Edit note<span class="bi bi-check2 ms-2"></span></button>
+              </div>
+            </form>
+            </div>
+            <div class="col">
+            </div>
+          </div>
+
+<script src="/js/note.js"></script>

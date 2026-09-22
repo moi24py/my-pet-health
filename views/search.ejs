@@ -1,0 +1,78 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div row>
+    <h1 id="search-h1">You have searched: <%= q %></h1>
+    <div class="col"></div>
+        <div class="col-md-9 p-3 m-auto" id="search-output-div">
+            <% if (sumOfFounds < 1) { %>
+                <div id="search-output-noresults">
+                    <p class="h4 text-center"><i class="bi bi-search me-3" style="font-size: 2rem; color: black;"></i>Sorry, no results found for "<%=q%>"</p>
+                </div>
+
+            <% } else {%>
+                
+            <% if (pets.length > 0) { %>
+                <div class="search-output">
+                <h2>Pets</h2>
+                <hr class="card-hr">
+                <% pets.forEach(element => { %>
+                    <p><a href="/pets/<%= element.id %>"><%= element.name %>'s page</a></p>
+                <% }); %>
+            </div>
+            <% } %>
+          
+        
+    
+            <% if (notes.length > 0) { %>
+                <div class="search-output">
+                <h2>Notes</h2>
+                <hr class="card-hr">
+                <% notes.forEach(element => { %>
+                    <p><a href="/notes/<%= element.id %>"><%= element.title %></a></p>
+                <% }); %>
+                </div>
+            <% } %>
+
+        
+            <% if (therapies.length > 0) { %>
+                <div class="search-output">
+                <h2>Therapies</h2>
+                <hr class="card-hr">
+                <% therapies.forEach(element => { %>
+                    <p><a href="/therapy/<%= element.id %>"><%= element.title %></a></p>
+                <% }); %>
+                </div>
+            <% } %>
+
+            <% if (vets.length > 0) { %>
+                <div class="search-output">
+                <h2>Vets</h2>
+                <hr class="card-hr">
+                <% vets.forEach(element => { %>
+                    <p><a href="/vets/<%= element.id %>"><%= element.name %></a></p>
+                <% }); %>
+                </div>
+            <% } %>
+
+            <% if (visits.length > 0) { %>
+                <div class="search-output">
+                <h2>Visits</h2>
+                <hr class="card-hr">
+                <% visits.forEach(element => { %>
+                    <p><a href="/visits/<%= element.id %>"><%= element.title %></a></p>
+                <% }); %>
+                </div>
+            <% } %>
+
+            <% if (meds.length > 0) { %>
+                <div class="search-output">
+                <h2>Meds</h2>
+                <hr class="card-hr">
+                <% meds.forEach(element => { %>
+                    <p><a href="/meds/<%= element.id %>"><%= element.name %></a></p>
+                <% }); %>
+                </div>
+            <% } %>
+            <% } %>
+        </div>
+    <div class="col"></div>
+</div>

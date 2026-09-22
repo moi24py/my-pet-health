@@ -1,0 +1,85 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+  <div class="row">
+    <h1 class="h1-new"> new vet </h1>
+    <div class="col">
+      <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+        <a href="/vets" role="button">Back to Vets <span class="bi bi-arrow-return-left ms-2"></span></a>
+        <hr class="dropdown-divider">
+        <a href="/" role="button">Home Page</a>
+        <hr class="dropdown-divider">
+      </div>
+    </div>
+        <div class="col-md-6">
+      <form class="row g-3 form_bgcolor" action="/vets" method="POST">
+        <div class="col-md-6">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" class="form-control needs-validation" id="name" name="vet[name]" placeholder="Vet Clinic Name" minlength="2" maxlength="40" required>
+        </div>
+        <div>
+        <div class="row">
+          <div class="col-md-6 mt-3">
+          <div class="input-group">
+          <span class="bi bi-telephone input-group-text"></span>
+          <input type="text" class="form-control needs-validation" id="phoneOne" name="vet[phoneOne]" placeholder="123-2341142" minlength="6" maxlength="20" required>
+        </div>
+        </div>
+        <div class="col-md-6 mt-3">
+          <div class="input-group">
+          <span class="bi bi-telephone input-group-text"></span>
+          <input type="text" class="form-control" id="phoneTwo" name="vet[phoneTwo]" placeholder="Other tel. number" minlength="6" maxlength="20">
+        </div>
+        </div>
+      <div class="col-md-6 mt-3">
+        <div class="input-group">
+        <span class="bi bi-envelope input-group-text"></span>
+        <input type="email" class="form-control" id="email" name="vet[email]" placeholder="vet@clinic.com" maxLength="40">
+        </div>
+      </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12 mt-4 mb-1 pt-3"><span class="bi bi-geo-alt"> Address</span></div>
+    
+          <div class="row g-3 address-div mx-auto pe-3 ps-3">
+        <div class="col-md-5 mb-2">
+          <label for="street" class="form-label">Street</label>
+          <input type="text" class="form-control needs-validation" id="street" name="vet[street]" placeholder="Sunset Boulevard" minlength="2" maxlength="40" required>
+        </div>
+        <div class="col-md-2 mb-2">
+          <label for="number" class="form-label">#Num</label>
+          <input type="number" class="form-control needs-validation" id="number" name="vet[number]" placeholder="123" min="1" max="99999" required>
+        </div>
+        <div class="col-md-5 mb-2">
+          <label for="city" class="form-label">City</label>
+          <input type="text" class="form-control needs-validation" name="vet[city]" id="city" minlength="2" maxlength="40" required>
+        </div>
+        <div class="col-md-5 mb-2">
+          <label for="state" class="form-label">State</label>
+          <input type="text" class="form-control needs-validation" name="vet[state]" id="state" minlength="2" maxlength="40" required>
+        </div>
+        <div class="col-md-2 mb-2">
+          <label for="zip" class="form-label">Zip</label>
+          <input type="number" class="form-control needs-validation" id="zip" name="vet[zip]" min="1" max="999999" required>
+        </div>
+      </div>
+
+      </div>
+    </div>
+        <div class="col-12">
+          <div class="form-check">
+            <input class="form-check-input" id=check-primary" type="checkbox" id="gridCheck" name="vet[primary]">
+            <label class="form-check-label" for="gridCheck">
+              Set as primary vet
+            </label>
+          </div>
+        </div>
+        <div class="d-grid gap-2 col-md-4 mx-auto">
+          <button class="btn btn-light add" type="submit">Add vet <span class="bi bi-check2 ms-2"></span></button>
+        </div>
+      </form>
+    </div>
+    <div class="col">
+
+    </div>
+</div>
+</div>

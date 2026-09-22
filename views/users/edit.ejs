@@ -1,0 +1,53 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <h1>Edit your account</h1>
+      <div class="col">
+      </div>
+      <div class="col-md-7">
+        <form action="/users/<%=foundUser.id%>?_method=PUT" method="POST" class="row g-3 form_bgcolor was-validated" novalidate>
+          <label for="email" class="form-label">Edit your email, e.g. name@domain.com</label>
+          <div class="input-group mb-4">
+            <span class="bi bi-envelope input-group-text"></span>
+            <input type="email" class="form-control needs-validation" name="email" id="email" placeholder="your@email.com" value="<%= foundUser.email%>" pattern="/^[a-zA-Z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}
+            [a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/" required>
+            <div class="invalid-feedback"></div>
+            </div>
+            <div class="d-grid gap-2 col-md-6 mx-auto">
+              <button class="btn btn-light add" id="email-btn" type="submit">Update email<span class="bi bi-check2 ms-2"></span></button>
+            </div>
+        </form>
+        <div class="col-md-6 m-auto">
+        <a role="button" data-bs-toggle="modal" data-bs-target="#exampleModal" class="btn btn-danger btn mt-3">
+          Delete your account <span class="bi bi-trash ms-2"></span>
+        </a>
+      
+          <!-- Modal -->
+        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel">WARNING</h5>
+            <form class="d-block text-center" action="/users/<%=foundUser._id%>?_method=DELETE" method="POST">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+            If you proceed to delete your account all your pet proiles, notes, visits, vets therapies and medications will be deleted.<br>
+            Would you like to proceed anyway?
+            </div>
+            <div class="modal-footer">
+            <button type="button" class="btn dont-delete" data-bs-dismiss="modal">No, don't delete</button>
+            <button type="submit" class="btn btn-secondary">Yes, delete it</button>
+            </div>
+          </div>
+          </div>
+        </div>
+        </form>
+      </div>
+    </div>
+      <div class="col">
+      </div>
+  </div>
+  </div>
+
+  <script src="/js/email.js"></script>

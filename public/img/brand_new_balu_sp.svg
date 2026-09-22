@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 290 47" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(0.934187,0,0,0.934187,-1.79514,-28.9204)">
+        <g transform="matrix(1,0,0,1,14.9863,0)">
+            <g transform="matrix(1,0,0,1,8.561,68.526)">
+                <text x="0px" y="0px" style="font-family:'BalooBhaijaan2-Regular', 'Baloo Bhaijaan 2';font-size:50px;fill:rgb(255,208,190);stroke:rgb(255,208,190);stroke-width:1.78px;">M</text>
+            </g>
+            <g transform="matrix(1,0,0,1,46.811,68.526)">
+                <text x="0px" y="0px" style="font-family:'BalooBhaijaan2-Regular', 'Baloo Bhaijaan 2';font-size:50px;fill:rgb(255,208,190);stroke:rgb(255,208,190);stroke-width:1.78px;">y</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,1.07045,0)">
+            <g transform="matrix(1,0,0,1,81.261,68.526)">
+                <text x="0px" y="0px" style="font-family:'BalooBhaijaan2-Regular', 'Baloo Bhaijaan 2';font-size:50px;fill:rgb(143,220,241);stroke:rgb(143,220,241);stroke-width:1.78px;">P</text>
+            </g>
+            <g transform="matrix(1,0,0,1,108.611,68.526)">
+                <text x="0px" y="0px" style="font-family:'BalooBhaijaan2-Regular', 'Baloo Bhaijaan 2';font-size:50px;fill:rgb(143,220,241);stroke:rgb(143,220,241);stroke-width:1.78px;">et</text>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,150.316,68.526)">
+            <text x="0px" y="0px" style="font-family:'BalooBhaijaan2-Regular', 'Baloo Bhaijaan 2';font-size:50px;fill:rgb(255,201,136);stroke:rgb(255,201,136);stroke-width:1.78px;">Health</text>
+        </g>
+    </g>
+</svg>

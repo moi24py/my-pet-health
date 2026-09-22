@@ -1,0 +1,44 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+		<h1 class="h1-menu">Vet Clinic</h1>
+	  <div class="col">
+		<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+			<a href="/vets/<%=vet.id%>/edit" role="button">Edit vet <span class="bi bi-pencil ms-2"></span></a>
+			<hr class="dropdown-divider">
+			<form class="d-block text-center" action="/vets/<%=vet._id%>?_method=DELETE" method="POST">
+				<button class="btn deletebtn" role="submit">Delete vet<span class="bi bi-trash ms-2"></span></button>
+			  </form>
+			<hr class="dropdown-divider">
+			<a href="/vets" role="button">Back to Vets</a>
+			<hr class="dropdown-divider">
+			<a href="/" role="button">Home Page</a>
+			<hr class="dropdown-divider">
+		</div>
+	</div>
+      <div class="col-md-6">
+		<div class="card mb-3">
+	<div class="row g-0">
+	  <div class="col-md-12">
+		<div class="card-body">
+			<h4 class="card-title text-center"><%= vet.name %></h4>
+			<% if (vet.primary == 'on') { %> <p class="text-center"><span class="card-label"> - primary - </span> </p><% } %>
+			<hr class="card-hr">
+		  <p class="card-text ps-4"><span class="bi bi-geo-alt me-2 show-field-icon"></span>Address</p>
+		  <p class="card-title text-center text-capitalize"><%= vet.street%>, <%= vet.number%></p>
+		  <p class="card-title text-center text-capitalize"><%= vet.city %></p>
+		  <p class="card-text text-center"><small class="text-muted"><%= vet.state %></small></p>
+		  <p class="card-text ps-4"><span class="bi bi-telephone me-2 show-field-icon"></span> <%= vet.phoneOne %></p>
+		  <% if (vet.phoneTwo != 0) { %>
+		  <p class="card-text ps-4"><span class="bi bi-telephone me-2 show-field-icon"></span><%= vet.phoneTwo %></p>
+		  <% } %>
+		  <p class="card-text ps-4"><span class="bi bi-envelope me-2 show-field-icon"></span><%=vet.email%></p>
+		</div>
+	  </div>
+	</div>
+  </div>
+  </div>
+  <div class="col">
+	</div>
+</div>
+</div>

@@ -1,0 +1,66 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+      <div class="alert alert-danger alert-dismissible fade text-center" role="alert" id="alert-date">
+        <span class="bi bi-exclamation-diamond me-1"></span> Date year must be after 2017
+          <button type="button" class="btn-close btn-sm" aria-label="Close" id="alertDateBtn"></button>
+        </div>
+      <h1>New visit</h1>
+      <div class="col">
+        <div class="nav flex-column left-nav new-nav rounded shadow-sm">
+          <a href="/visits" role="button">Back to Visits <span class="bi bi-arrow-return-left ms-2"></span></a>
+          <hr class="dropdown-divider">
+          <a href="/" role="button">Home Page</a>
+          <hr class="dropdown-divider">
+        </div>
+      </div>
+      <div class="col-md-7">
+        <form action="/visits" method="POST" class="row g-4 form_bgcolor">
+          <div class="col-md-6">
+            <label for="name" class="form-label">Pet's name</label>
+            <select class="form-select form-select-md needs-validation" aria-label=".form-select-sm example" name="visit[pet_name]" id="name" minlength="2" maxlength="30" required>
+              <option selected disabled value>Choose a pet</option>
+              <option></option>
+              <% for (let pet of pets) { %>
+              <option value="<%= pet.name %>"><%= pet.name %></option>
+              <% } %>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="vet" class="form-label">Vet Clinic</label>
+            <select class="form-select form-select-md needs-validation" aria-label=".form-select-sm example" name="visit[vet_name]" id="vet" maxlength="40" required>
+              <option disabled value>Choose a Vet Clinic</option>
+              <option></option>
+              <% for (let vet of vets) { %>
+                <% if (vet.primary == 'on') { %>
+                  <option selected value="<%= vet.name %>"><%= vet.name %> - {primary}</option>
+                <% } else { %>
+                <option value="<%= vet.name %>"><%= vet.name %></option>
+                <% } %>
+              <% } %>
+            </select>
+          </div>
+            <div class="col-md-6">
+              <label for="date" class="form-label">When</label>
+              <input class="form-control needs-validation" type="datetime-local" name="visit[date]" id="date" min="2018-01-01T00:00" required>
+            </div>
+            <div class="mb-3">
+              <label for="title" class="form-label">Title</label>
+              <input type="text" class="form-control needs-validation" name="visit[title]" id="title" placeholder="Add a title to your visit" minlength="2" maxlength="30" required>
+          </div>
+            <div class="mb-3">
+                <label for="description" class="form-label">What is this visit for?</label>
+                <textarea class="form-control needs-validation" name="visit[description]" id="description" rows="3" placeholder="What's wrong?" minlength="2" maxlength="1000" required></textarea>
+            </div>
+            <div class="col-md-5 mx-auto">
+              <button class="btn btn-light add" type="submit">Add visit <span class="bi bi-check2 ms-2"></span></button>
+            </div>
+        </form>
+      </div>
+      <div class="col">
+      
+      </div>
+    </div>
+  </div>
+
+<script src="/js/visit.js"></script>

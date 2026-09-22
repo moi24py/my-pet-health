@@ -1,0 +1,23 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+	<div class="row">
+		<h1 class="h1-menu">Notes</h1>
+		  <div class="col">
+			<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+				<a href="/notes/new" role="button">Add a new note <span class="bi bi-stars ms-2 stars"></span></a>
+				<hr class="dropdown-divider">
+				<a href="/" role="button">Home Page</a>
+				<hr class="dropdown-divider">
+			</div>
+		</div>
+      	<div class="col-md-6">
+			<ul class="list-group list-group-flush el-list">
+				<% for (let note of notes) { %>
+					<a href="/notes/<%=note.id%>" class="list-group-item list-group-item-action">{ <%= note.pet_name %> } - <%= note.title %></a>
+				<% } %>
+			</ul>
+		</div>
+		<div class="col">
+		</div>
+	</div>
+</div>

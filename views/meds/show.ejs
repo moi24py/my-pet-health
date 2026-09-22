@@ -1,0 +1,54 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+		<h1 class="h1-menu">Med details</h1>
+        <div class="col">
+            <div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+                <a href="/meds/<%=med.id%>/edit" role="button">Edit med <span class="bi bi-pencil ms-2"></span></a>
+                <hr class="dropdown-divider">
+                <form class="d-block text-center" action="/meds/<%=med._id%>?_method=DELETE" method="POST">
+                    <button class="btn deletebtn" role="submit">Delete med<span class="bi bi-trash ms-2"></span></button>
+                </form>
+                <hr class="dropdown-divider">
+                <a href="/meds" role="button">Back to Meds</a>
+                <hr class="dropdown-divider">
+                <a href="/" role="button">Home Page</a>
+                <hr class="dropdown-divider">
+            </div>
+        </div>
+        <div class="col-md-7">
+		    <div class="card mb-3" style="max-width: 900px;">
+	            <div class="row g-0">
+	                <div class="col-md-4 text-center">
+		                <img src="<%= petImg.path %>" class="img-fluid rounded-start shadow-sm" alt="pet-picture">
+                        <p class="small text-center"> This is for <%= med.pet_name %></p>
+                       
+	                </div>
+	                <div class="col-md-8">
+		                <div class="card-body">
+		                    <h5 class="card-title text-capitalize text-center"><%= med.name%></h5>
+		                    <p class="card-text text-capitalize text-center">By <%= med.company %></p>
+                            <hr class="card-hr">
+		                    <p class="card-text"><span class="card-label">Bought on</span> <%= date %></p>
+                            <% if (date && month) { %>
+                            <p class="card-text"><span class="card-label">Buy another package before</span> <%= newDate.getDate() %> <%= month%> <%= newDate.getFullYear() %></p>
+                            <%  } %>
+                            <% if (med.daily_dosage && med.daily_dosage_unit) { %>
+                            <p class="card-text"><span class="card-label">Daily dosage</span>  <%=med.daily_dosage%> <%=med.daily_dosage_unit%></p>
+                            <%  } %>
+                            <% if (med.box_qty && med.box_qty_unit) { %>
+                            <p class="card-text"><span class="card-label">Quantity in the package</span>  <%=med.box_qty%> <%=med.box_qty_unit%></p>
+                            <%  } %>
+                            <% if (med.vet_name) { %>
+                            <p class="card-text"><span class="card-label">Prescribed by</span>  <%=med.vet_name%></p>
+                            <%  } %>
+                            <p class="card-text"><span class="card-label">Purpose</span><%=med.description%></p>  
+		                </div>
+	                </div>
+	            </div>
+            </div>
+        </div>
+        <div class="col">
+        </div>
+    </div>
+</div>

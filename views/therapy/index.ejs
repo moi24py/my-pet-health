@@ -1,0 +1,24 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+	<div class="row">
+		<h1 class="h1-menu">Therapies</h1>
+			<div class="col">
+				<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+					<a href="/therapy/new" role="button">Add a new therapy <span class="bi bi-stars ms-2 addnewbtn stars"></span></a>
+					<hr class="dropdown-divider">
+					<a href="/" role="button">Home Page</a>
+					<hr class="dropdown-divider">
+				</div>
+			</div>
+			  <div class="col-md-6">
+			<ul class="list-group list-group-flush el-list">
+				<% for (let therapy of therapies) { %>
+					<a href="/therapy/<%=therapy.id%>" class="list-group-item list-group-item-action">{ <%= therapy.pet_name %> } - <%= therapy.title %></a>
+				<% } %>
+			</ul>
+		</div>
+		<div class="col">
+			
+		</div>
+	</div>
+</div>

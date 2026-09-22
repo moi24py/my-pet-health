@@ -1,0 +1,46 @@
+<%- layout('../views/partials/layouts/boiler')%>
+<div class="container new_form">
+    <div class="row">
+		<h1 class="h1-menu">Therapy detalis</h1>
+		<div class="col">
+			<div class="nav flex-column left-nav menu-nav rounded shadow-sm">
+				<a href="/therapy/<%=therapy.id%>/edit" role="button">Edit therapy <span class="bi bi-pencil ms-2"></span></a>
+				<hr class="dropdown-divider">
+				<form class="d-block text-center" action="/therapy/<%=therapy._id%>?_method=DELETE" method="POST">
+					<button class="btn deletebtn" role="submit">Delete therapy<span class="bi bi-trash ms-2"></span></button>
+				  </form>
+				<hr class="dropdown-divider">
+				<a href="/therapy" role="button">Back to Therapies</a>
+				<hr class="dropdown-divider">
+				<a href="/" role="button">Home Page</a>
+				<hr class="dropdown-divider">
+			</div>
+		</div>
+      <div class="col-md-7">
+		<div class="card mb-3">
+	<div class="row g-0">
+	  <div class="col-md-4 prova">
+		<img src="<%= petImg %>" class="img-fluid rounded-start" alt="pet-picture">
+	  </div>
+	  <div class="col-md-8">
+		<div class="card-body">
+		  <h5 class="card-title text-center text-capitalize"><%= therapy.title%></h5>
+		  <p class="card-title text-center"><%= therapy.pet_name%></p>
+		  <hr class="card-hr">
+		  <% if (therapy.vet_name) { %>
+		<p class="card-text"><span class="card-label">prescribed by</span><%= therapy.vet_name %></p>
+		  <% } %>
+		  <p class="card-text"><span class="card-label">from</span><%= date_from.getDate() %> <%= monthFrom %> <%= date_from.getFullYear() %> - <%= hoursFrom %> : <%= minutesFrom %></p>
+		  <% if (therapy.date_to) { %>
+		  <p class="card-text"><span class="card-label">to</span> <%= date_to.getDate() %> <%= monthTo %> <%= date_to.getFullYear() %>- <%= hoursTo %> : <%= minutesTo %></p>
+		  <% } %>
+		  <p class="card-text lh-lg"><span class="card-label">description</span><br><p class="description"><%= therapy.description%></p></p>
+		</div>
+	  </div>
+	</div>
+  </div>
+  </div>
+  <div class="col">
+	</div>
+</div>
+</div>
