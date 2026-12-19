@@ -2,7 +2,7 @@
 
 My Pet Health is a full-stack web application designed to help pet owners maintain a comprehensive digital health diary for their animals. It simplifies the management of medical histories, medication schedules, and overall wellness tracking, ensuring that pet owners have all the critical health data organized in one place.
 
-<video src="https://github.com/moi24py/my-pet-health/blob/main/public/img/mph.mp4" controls width="600"></video>
+<video src="https://github.com/user-attachments/assets/86363a30-75f1-44bb-8c84-50bf02cf785c" controls width="600"></video>
 
 
 ## 🐢 Features
