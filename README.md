@@ -66,7 +66,7 @@ https://github.com/user-attachments/assets/e5f689d9-b997-4b62-b84e-417899f80e7f
 - `views/`: EJS templates for the user interface.
 - `public/`: Static assets (CSS, client-side JS, images).
 - `seeds/`: Scripts to populate the database with initial data for testing.
-- `utils/`: Helper functions and configurations (e.g., Cloudinary config).
+- `utils/`: Helper functions and configurations (e.g. Cloudinary config).
 
 ## License
 
