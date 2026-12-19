@@ -14,7 +14,8 @@ const petSchema = new Schema({
         required: true,
         lowercase: true,
         minlength: 2,
-        maxlength: 30
+        maxlength: 30,
+        index: 'text'
     },
     birthdate: {
         type: Date,
@@ -37,11 +38,13 @@ const petSchema = new Schema({
     },
     allergy: {
         type: String,
-        maxlength: 1000
+        maxlength: 1000,
+        index: 'text'
     },
     intollerance: {
         type: String,
-        maxlength: 1000
+        maxlength: 1000,
+        index: 'text'
     },
     vax: {
         type: Date,
