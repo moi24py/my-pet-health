@@ -12,7 +12,8 @@ const noteSchema = new Schema({
     type: String,
     required: true,
     minlength: 3,
-    maxlength: 40
+    maxlength: 40,
+    index: 'text'
   },
   date: { 
     type: Date, 
@@ -24,7 +25,8 @@ const noteSchema = new Schema({
     type: String,
     required: true,
     minlength: 3,
-    maxlength: 2000
+    maxlength: 2000,
+    index: 'text'
   },
   img: {
     type:[imageSchema],
